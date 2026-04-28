@@ -1,8 +1,11 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from app.routers import ws, auth
+from app.routers import ws
+from app.routers import auth, rooms
 from app.config import settings
 from app.database import engine, Base
+
+from app.models import user, room, message
 
 
 @asynccontextmanager
@@ -15,13 +18,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.2.0",
+    version="0.3.0",
     debug=settings.debug,
     lifespan=lifespan,
 )
 
 app.include_router(ws.router)
 app.include_router(auth.router)
+app.include_router(rooms.router)
 
 
 @app.get("/health")
